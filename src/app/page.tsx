@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Vehicle } from '@/lib/adapters/types';
-import { searchAll } from '@/lib/search';
+import { performSearch } from './actions';
 
 export default function Home() {
   const [budget, setBudget] = useState<string>('');
@@ -13,7 +13,7 @@ export default function Home() {
     e.preventDefault();
     setLoading(true);
     try {
-      const vehicles = await searchAll({ q: 'autos', maxPrice: parseInt(budget) });
+      const vehicles = await performSearch({ q: 'autos', maxPrice: parseInt(budget) });
       setResults(vehicles);
     } catch (error) {
       console.error(error);
