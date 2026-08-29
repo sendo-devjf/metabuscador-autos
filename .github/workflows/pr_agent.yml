@@ -1,0 +1,21 @@
+name: PR-Agent Automatic Review
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+
+jobs:
+  pr_agent_job:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: write
+      contents: read
+    name: Run PR-Agent Review
+    steps:
+      - name: PR Agent Action
+        uses: qodo-ai/pr-agent@main
+        env:
+          GOOGLE.KEY: ${{ secrets.GEMINI_API_KEY }}
+          MODEL: "gemini-1.5-flash"
+          PR_COMMANDS: "['/review', '/describe', '/improve']"
