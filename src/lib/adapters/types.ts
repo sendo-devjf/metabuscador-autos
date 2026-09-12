@@ -3,8 +3,8 @@ export interface Vehicle {
   title: string;
   brand: string;
   model: string;
-  year: number;
-  mileage: number; // in km
+  year?: number;
+  mileage?: number; // in km
   price: number; // in MXN
   imageUrl: string | null;
   link: string;
@@ -28,12 +28,4 @@ export interface SearchQuery {
 export interface VehicleAdapter {
   name: string;
   search(query: SearchQuery): Promise<Vehicle[]>;
-}
-
-export interface SearchResponse {
-  results: Vehicle[];
-  errors: Array<{
-    platform: string;
-    message: string;
-  }>;
 }
